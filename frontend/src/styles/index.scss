@@ -1,0 +1,498 @@
+@use './variables' as *;
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background-color: $bg-primary;
+  color: $text-primary;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+}
+
+a {
+  color: $accent;
+  text-decoration: none;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: $bg-primary;
+}
+
+::-webkit-scrollbar-thumb {
+  background: $border-light;
+  border-radius: 3px;
+
+  &:hover {
+    background: $text-muted;
+  }
+}
+
+.el-table {
+  --el-table-bg-color: #{$bg-card};
+  --el-table-tr-bg-color: #{$bg-card};
+  --el-table-header-bg-color: #{$bg-primary};
+  --el-table-row-hover-bg-color: #{$bg-hover};
+  --el-table-border-color: #{$border-color};
+  --el-table-text-color: #{$text-primary};
+  --el-table-header-text-color: #{$text-secondary};
+  --el-fill-color-lighter: #{$bg-hover};
+}
+
+.el-table__body tr:hover > td {
+  background-color: $bg-hover !important;
+}
+
+.el-table__empty-text {
+  color: $text-muted;
+}
+
+.el-pagination {
+  --el-pagination-bg-color: #{$bg-card};
+  --el-pagination-text-color: #{$text-secondary};
+  --el-pagination-button-bg-color: #{$bg-card};
+  --el-pagination-hover-color: #{$accent};
+
+  .el-pager li {
+    background: $bg-card;
+    color: $text-secondary;
+    border: 1px solid $border-color;
+
+    &.is-active {
+      background: $accent;
+      color: #fff;
+      border-color: $accent;
+    }
+
+    &:hover {
+      color: $accent;
+    }
+  }
+
+  .btn-prev, .btn-next {
+    background: $bg-card;
+    color: $text-secondary;
+    border: 1px solid $border-color;
+  }
+}
+
+.el-dialog {
+  --el-dialog-bg-color: #{$bg-card};
+  --el-dialog-title-font-size: 16px;
+  border: 1px solid $border-color;
+  border-radius: $radius-lg;
+
+  .el-dialog__header {
+    border-bottom: 1px solid $border-color;
+    padding: 16px 20px;
+  }
+
+  .el-dialog__title {
+    color: $text-primary;
+    font-weight: 600;
+  }
+
+  .el-dialog__headerbtn .el-dialog__close {
+    color: $text-secondary;
+  }
+
+  .el-dialog__body {
+    padding: 20px;
+  }
+
+  .el-dialog__footer {
+    border-top: 1px solid $border-color;
+    padding: 12px 20px;
+  }
+}
+
+.el-form-item__label {
+  color: $text-secondary !important;
+}
+
+.el-input {
+  --el-input-bg-color: #{$bg-input};
+  --el-input-border-color: #{$border-color};
+  --el-input-text-color: #{$text-primary};
+  --el-input-placeholder-color: #{$text-muted};
+
+  .el-input__wrapper {
+    background-color: $bg-input;
+    box-shadow: 0 0 0 1px $border-color inset;
+
+    &:hover {
+      box-shadow: 0 0 0 1px $border-light inset;
+    }
+
+    &.is-focus {
+      box-shadow: 0 0 0 1px $accent inset;
+    }
+  }
+}
+
+.el-select {
+  --el-select-border-color-hover: #{$border-light};
+
+  .el-input__wrapper {
+    background-color: $bg-input;
+  }
+}
+
+.el-select-dropdown {
+  background-color: $bg-card;
+  border-color: $border-color;
+
+  .el-select-dropdown__item {
+    color: $text-secondary;
+
+    &.hover, &:hover {
+      background-color: $bg-hover;
+    }
+
+    &.is-selected {
+      color: $accent;
+      font-weight: 600;
+    }
+  }
+}
+
+.el-button {
+  --el-button-border-color: #{$border-color};
+  --el-button-bg-color: #{$bg-card};
+  --el-button-text-color: #{$text-primary};
+  --el-button-hover-border-color: #{$accent};
+  --el-button-hover-bg-color: #{$accent-light};
+  --el-button-hover-text-color: #{$accent};
+  border-radius: $radius-sm;
+  font-weight: 500;
+  transition: $transition;
+
+  &--primary {
+    --el-button-bg-color: #{$accent};
+    --el-button-border-color: #{$accent};
+    --el-button-text-color: #fff;
+    --el-button-hover-bg-color: #{$accent-hover};
+    --el-button-hover-border-color: #{$accent-hover};
+    --el-button-hover-text-color: #fff;
+  }
+
+  &--danger {
+    --el-button-bg-color: transparent;
+    --el-button-border-color: #{$danger};
+    --el-button-text-color: #{$danger};
+    --el-button-hover-bg-color: #{$danger};
+    --el-button-hover-border-color: #{$danger};
+    --el-button-hover-text-color: #fff;
+  }
+}
+
+.el-message-box {
+  background-color: $bg-card;
+  border-color: $border-color;
+
+  .el-message-box__title {
+    color: $text-primary;
+  }
+
+  .el-message-box__message {
+    color: $text-secondary;
+  }
+}
+
+.el-overlay {
+  background-color: rgba(0, 20, 40, 0.4);
+}
+
+.el-tag {
+  border-radius: $radius-sm;
+
+  &--dark {
+    background-color: $bg-hover;
+    border-color: $border-color;
+    color: $text-primary;
+  }
+}
+
+.el-radio {
+  --el-radio-text-color: #{$text-secondary};
+  --el-radio-input-border-color: #{$border-color};
+
+  &.is-checked {
+    .el-radio__inner {
+      background-color: $accent;
+      border-color: $accent;
+    }
+    .el-radio__label {
+      color: $accent;
+    }
+  }
+}
+
+.el-radio__inner {
+  background-color: $bg-input;
+}
+
+.el-textarea {
+  .el-textarea__inner {
+    background-color: $bg-input;
+    border-color: $border-color;
+    color: $text-primary;
+
+    &:focus {
+      border-color: $accent;
+    }
+  }
+}
+
+.el-date-editor {
+  .el-input__wrapper {
+    background-color: $bg-input;
+  }
+}
+
+.el-picker-dropdown {
+  background-color: $bg-card;
+  border-color: $border-color;
+}
+
+.el-card {
+  --el-card-bg-color: #{$bg-card};
+  --el-card-border-color: #{$border-color};
+  border-radius: $radius;
+}
+
+.el-breadcrumb {
+  --el-breadcrumb-text-color: #{$text-muted};
+  --el-breadcrumb-active-color: #{$text-primary};
+}
+
+.el-statistic {
+  --el-statistic-title-color: #{$text-secondary};
+  --el-statistic-content-color: #{$text-primary};
+}
+
+.el-descriptions {
+  --el-descriptions-table-border: #{$border-color};
+
+  .el-descriptions__label {
+    color: $text-secondary;
+    background-color: $bg-primary;
+  }
+
+  .el-descriptions__content {
+    color: $text-primary;
+    background-color: $bg-card;
+  }
+}
+
+.el-empty {
+  --el-empty-fill-color-0: #{$bg-primary};
+  --el-empty-fill-color-1: #{$text-muted};
+  --el-empty-fill-color-2: #{$border-color};
+  --el-empty-fill-color-3: #{$bg-hover};
+  --el-empty-fill-color-4: #{$text-muted};
+  --el-empty-fill-color-5: #{$border-color};
+  --el-empty-fill-color-6: #{$bg-hover};
+}
+
+.el-notification {
+  background-color: $bg-card;
+  border-color: $border-color;
+
+  .el-notification__title {
+    color: $text-primary;
+  }
+
+  .el-notification__content {
+    color: $text-secondary;
+  }
+}
+
+.page-container {
+  padding: 24px;
+  height: 100%;
+  overflow-y: auto;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+
+  .page-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: $text-primary;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    .title-icon {
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: $accent;
+    }
+  }
+
+  .page-actions {
+    display: flex;
+    gap: 12px;
+  }
+}
+
+.search-bar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.stat-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  background: $bg-card;
+  border: 1px solid $border-color;
+  border-radius: $radius;
+  padding: 20px;
+  transition: $transition;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, $accent, transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  &:hover {
+    border-color: $border-light;
+    transform: translateY(-2px);
+    box-shadow: $shadow;
+
+    &::before {
+      opacity: 1;
+    }
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: $text-muted;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .stat-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: $text-primary;
+  }
+
+  .stat-icon {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 36px;
+    color: $border-color;
+  }
+}
+
+.data-table {
+  background: $bg-card;
+  border: 1px solid $border-color;
+  border-radius: $radius;
+  overflow: hidden;
+
+  .el-table {
+    border: none;
+  }
+}
+
+.pagination-wrap {
+  display: flex;
+  justify-content: flex-end;
+  padding: 16px 0;
+}
+
+.rope-decoration {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: repeating-linear-gradient(
+      90deg,
+      $accent 0px,
+      $accent 8px,
+      transparent 8px,
+      transparent 12px
+    );
+    opacity: 0.3;
+  }
+}
+
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.3s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+.slide-enter-active,
+.slide-leave-active {
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.slide-enter-from {
+  transform: translateX(-20px);
+  opacity: 0;
+}
+
+.slide-leave-to {
+  transform: translateX(20px);
+  opacity: 0;
+}
