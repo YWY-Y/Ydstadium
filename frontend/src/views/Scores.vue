@@ -34,7 +34,15 @@
     </div>
 
     <div class="pagination-wrap">
-      <el-pagination v-model:current-page="page.current" v-model:page-size="page.size" :total="page.total" :page-sizes="[10, 20, 50]" layout="total, sizes, prev, pager, next" @size-change="loadData" @current-change="loadData" />
+      <span class="page-total">共 {{ page.total }} 条</span>
+      <el-select v-model="page.size" style="width: 110px" @change="page.current = 1; loadData()">
+        <el-option :value="10" label="10条/页" />
+        <el-option :value="20" label="20条/页" />
+        <el-option :value="50" label="50条/页" />
+      </el-select>
+      <el-button :disabled="page.current <= 1" @click="page.current--; loadData()">上一页</el-button>
+      <span class="page-num">{{ page.current }}</span>
+      <el-button :disabled="page.current * page.size >= page.total" @click="page.current++; loadData()">下一页</el-button>
     </div>
 
     <el-dialog v-model="dialogVisible" :title="dialogTitle" width="520px" destroy-on-close>
@@ -87,7 +95,7 @@ const loadCompetitions = async () => {
 const loadData = async () => {
   loading.value = true
   try {
-    const params: any = { current: page.current, size: page.size }
+    const params: any = { page: page.current, pageSize: page.size }
     if (searchMemberId.value) params.memberId = searchMemberId.value
     const res: any = await scoreApi.getPage(params)
     tableData.value = res.data?.records ?? res.records ?? []

@@ -29,13 +29,15 @@ public class CourseController {
 
     @ApiOperation("分页查询")
     @GetMapping("/page")
-    public Result<Page<CourseVO>> page(@RequestParam(defaultValue = "1") Integer current,
-                                       @RequestParam(defaultValue = "10") Integer size,
-                                       @RequestParam(required = false) String name) {
+    public Result<Page<CourseVO>> page(@RequestParam(defaultValue = "1") Integer page,
+                                       @RequestParam(defaultValue = "10") Integer pageSize,
+                                       @RequestParam(required = false) String name,
+                                       @RequestParam(required = false) Long coachId) {
         LambdaQueryWrapper<Course> wrapper = new LambdaQueryWrapper<>();
         wrapper.like(name != null, Course::getName, name);
-        wrapper.orderByDesc(Course::getCreateTime);
-        Page<Course> coursePage = courseService.page(new Page<>(current, size), wrapper);
+        wrapper.eq(coachId != null, Course::getCoachId, coachId);
+        wrapper.orderByAsc(Course::getId);
+        Page<Course> coursePage = courseService.page(new Page<>(page, pageSize), wrapper);
 
         List<Coach> coaches = coachService.list();
         Map<Long, String> coachMap = coaches.stream().collect(Collectors.toMap(Coach::getId, Coach::getName, (a, b) -> a));

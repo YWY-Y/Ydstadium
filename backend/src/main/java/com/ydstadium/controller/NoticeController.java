@@ -20,13 +20,13 @@ public class NoticeController {
 
     @ApiOperation("分页查询")
     @GetMapping("/page")
-    public Result<Page<Notice>> page(@RequestParam(defaultValue = "1") Integer current,
-                                     @RequestParam(defaultValue = "10") Integer size,
+    public Result<Page<Notice>> page(@RequestParam(defaultValue = "1") Integer page,
+                                     @RequestParam(defaultValue = "10") Integer pageSize,
                                      @RequestParam(required = false) String title) {
         LambdaQueryWrapper<Notice> wrapper = new LambdaQueryWrapper<>();
         wrapper.like(title != null, Notice::getTitle, title);
-        wrapper.orderByDesc(Notice::getCreateTime);
-        return Result.success(noticeService.page(new Page<>(current, size), wrapper));
+        wrapper.orderByAsc(Notice::getId);
+        return Result.success(noticeService.page(new Page<>(page, pageSize), wrapper));
     }
 
     @ApiOperation("根据ID查询")

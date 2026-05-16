@@ -7,4 +7,6 @@ import lombok.Data;
 public class BookingVO extends Booking {
     private String memberName;
     private String courseName;
+    private String coachName;
+    private String venueName;
 }

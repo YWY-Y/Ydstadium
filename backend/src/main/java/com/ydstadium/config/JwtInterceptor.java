@@ -19,23 +19,41 @@ public class JwtInterceptor implements HandlerInterceptor {
 
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
-        // 放行OPTIONS请求
         if ("OPTIONS".equals(request.getMethod())) {
             return true;
         }
 
-        // 放行登录接口
         String uri = request.getRequestURI();
+
+        if (uri.equals("/api/member") && "POST".equals(request.getMethod())) {
+            return true;
+        }
+
         if (uri.contains("/api/member/login")) {
             return true;
         }
 
-        // 获取Token
+        if (uri.startsWith("/api/trial")) {
+            return true;
+        }
+
+        if ("GET".equals(request.getMethod())) {
+            if (uri.startsWith("/api/course") ||
+                uri.startsWith("/api/coach") ||
+                uri.startsWith("/api/venue") ||
+                uri.startsWith("/api/competition") ||
+                uri.startsWith("/api/notice") ||
+                uri.startsWith("/api/score")) {
+                return true;
+            }
+        }
+
         String token = request.getHeader("Authorization");
-        if (token != null && token.startsWith("Bearer ")) {
-            token = token.substring(7);
+        if (token != null && !token.trim().isEmpty()) {
+            if (token.startsWith("Bearer ")) {
+                token = token.substring(7);
+            }
             if (JwtUtils.validateToken(token)) {
-                // Token有效，将用户ID存入请求属性
                 request.setAttribute("userId", JwtUtils.getUserId(token));
                 return true;
             }

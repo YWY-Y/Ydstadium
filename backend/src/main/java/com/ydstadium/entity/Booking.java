@@ -19,11 +19,17 @@ public class Booking {
 
     private Long courseId;
 
+    private Long venueId;
+
     private LocalDate bookingDate;
 
     private String timeSlot;
 
     private Integer status;
+
+    private Integer totalHours;
+
+    private Integer usedHours;
 
     private String remark;
 

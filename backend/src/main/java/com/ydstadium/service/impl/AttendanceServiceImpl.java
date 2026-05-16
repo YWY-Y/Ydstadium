@@ -24,4 +24,20 @@ public class AttendanceServiceImpl extends ServiceImpl<AttendanceMapper, Attenda
         attendance.setCheckInTime(LocalDateTime.now());
         return super.save(attendance);
     }
+
+    @Override
+    public boolean checkOut(Long id) {
+        Attendance attendance = getById(id);
+        if (attendance == null) {
+            throw new IllegalArgumentException("考勤记录不存在");
+        }
+        if (attendance.getCheckInTime() == null) {
+            throw new IllegalArgumentException("尚未签到，无法签退");
+        }
+        if (attendance.getCheckOutTime() != null) {
+            throw new IllegalArgumentException("已签退，无需重复操作");
+        }
+        attendance.setCheckOutTime(LocalDateTime.now());
+        return updateById(attendance);
+    }
 }

@@ -29,7 +29,11 @@ public class Coach {
 
     private BigDecimal salary;
 
+    private String awards;
+
     private Integer status;
+
+    private Long userId;
 
     private LocalDateTime createTime;
 

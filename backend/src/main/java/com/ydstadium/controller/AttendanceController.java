@@ -4,11 +4,13 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.ydstadium.common.Result;
 import com.ydstadium.entity.Attendance;
-import com.ydstadium.entity.Member;
 import com.ydstadium.entity.Booking;
+import com.ydstadium.entity.Course;
+import com.ydstadium.entity.Member;
 import com.ydstadium.service.AttendanceService;
-import com.ydstadium.service.MemberService;
 import com.ydstadium.service.BookingService;
+import com.ydstadium.service.CourseService;
+import com.ydstadium.service.MemberService;
 import com.ydstadium.vo.AttendanceVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
@@ -30,16 +32,39 @@ public class AttendanceController {
     private MemberService memberService;
     @Autowired
     private BookingService bookingService;
+    @Autowired
+    private CourseService courseService;
 
     @ApiOperation("分页查询")
     @GetMapping("/page")
-    public Result<Page<AttendanceVO>> page(@RequestParam(defaultValue = "1") Integer current,
-                                           @RequestParam(defaultValue = "10") Integer size,
-                                           @RequestParam(required = false) Long memberId) {
+    public Result<Page<AttendanceVO>> page(@RequestParam(defaultValue = "1") Integer page,
+                                           @RequestParam(defaultValue = "10") Integer pageSize,
+                                           @RequestParam(required = false) Long memberId,
+                                           @RequestParam(required = false) Long coachId) {
         LambdaQueryWrapper<Attendance> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(memberId != null, Attendance::getMemberId, memberId);
-        wrapper.orderByDesc(Attendance::getCreateTime);
-        Page<Attendance> attPage = attendanceService.page(new Page<>(current, size), wrapper);
+
+        if (coachId != null) {
+            LambdaQueryWrapper<Course> courseWrapper = new LambdaQueryWrapper<>();
+            courseWrapper.eq(Course::getCoachId, coachId);
+            List<Long> courseIds = courseService.list(courseWrapper).stream().map(Course::getId).collect(Collectors.toList());
+            if (courseIds.isEmpty()) {
+                Page<AttendanceVO> emptyPage = new Page<>(page, pageSize, 0);
+                emptyPage.setRecords(java.util.Collections.emptyList());
+                return Result.success(emptyPage);
+            }
+            List<Long> bookingIds = bookingService.list(new LambdaQueryWrapper<Booking>().in(Booking::getCourseId, courseIds))
+                    .stream().map(Booking::getId).collect(Collectors.toList());
+            if (bookingIds.isEmpty()) {
+                Page<AttendanceVO> emptyPage = new Page<>(page, pageSize, 0);
+                emptyPage.setRecords(java.util.Collections.emptyList());
+                return Result.success(emptyPage);
+            }
+            wrapper.in(Attendance::getBookingId, bookingIds);
+        }
+
+        wrapper.orderByAsc(Attendance::getId);
+        Page<Attendance> attPage = attendanceService.page(new Page<>(page, pageSize), wrapper);
 
         Map<Long, String> memberMap = memberService.list().stream().collect(Collectors.toMap(Member::getId, Member::getName, (a, b) -> a));
         Map<Long, Booking> bookingMap = bookingService.list().stream().collect(Collectors.toMap(Booking::getId, b -> b, (a, b) -> a));
@@ -77,6 +102,17 @@ public class AttendanceController {
     public Result<Boolean> sign(@RequestBody Attendance attendance) {
         boolean result = attendanceService.save(attendance);
         return Result.success(result);
+    }
+
+    @ApiOperation("签退")
+    @PutMapping("/checkout/{id}")
+    public Result<Boolean> checkOut(@PathVariable Long id) {
+        try {
+            boolean result = attendanceService.checkOut(id);
+            return Result.success(result);
+        } catch (IllegalArgumentException e) {
+            return Result.error(e.getMessage());
+        }
     }
 
     @ApiOperation("修改")

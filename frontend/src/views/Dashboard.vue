@@ -94,14 +94,14 @@ const stats = ref([
 ])
 
 const quickLinks = [
-  { path: '/members', label: '会员管理', icon: User },
-  { path: '/coaches', label: '教练管理', icon: Guide },
-  { path: '/courses', label: '课程管理', icon: Reading },
-  { path: '/bookings', label: '预约管理', icon: Calendar },
-  { path: '/venues', label: '场馆管理', icon: Location },
-  { path: '/competitions', label: '比赛管理', icon: Trophy },
-  { path: '/equipment', label: '器材管理', icon: Box },
-  { path: '/payments', label: '缴费管理', icon: Wallet }
+  { path: '/admin/members', label: '会员管理', icon: User },
+  { path: '/admin/coaches', label: '教练管理', icon: Guide },
+  { path: '/admin/courses', label: '课程管理', icon: Reading },
+  { path: '/admin/bookings', label: '预约管理', icon: Calendar },
+  { path: '/admin/venues', label: '场馆管理', icon: Location },
+  { path: '/admin/competitions', label: '比赛管理', icon: Trophy },
+  { path: '/admin/equipment', label: '器材管理', icon: Box },
+  { path: '/admin/payments', label: '缴费管理', icon: Wallet }
 ]
 
 const loadStats = async () => {

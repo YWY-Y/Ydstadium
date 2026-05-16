@@ -29,13 +29,13 @@ public class CompetitionController {
 
     @ApiOperation("分页查询")
     @GetMapping("/page")
-    public Result<Page<CompetitionVO>> page(@RequestParam(defaultValue = "1") Integer current,
-                                            @RequestParam(defaultValue = "10") Integer size,
+    public Result<Page<CompetitionVO>> page(@RequestParam(defaultValue = "1") Integer page,
+                                            @RequestParam(defaultValue = "10") Integer pageSize,
                                             @RequestParam(required = false) String name) {
         LambdaQueryWrapper<Competition> wrapper = new LambdaQueryWrapper<>();
         wrapper.like(name != null, Competition::getName, name);
-        wrapper.orderByDesc(Competition::getCreateTime);
-        Page<Competition> compPage = competitionService.page(new Page<>(current, size), wrapper);
+        wrapper.orderByAsc(Competition::getId);
+        Page<Competition> compPage = competitionService.page(new Page<>(page, pageSize), wrapper);
 
         Map<Long, String> venueMap = venueService.list().stream().collect(Collectors.toMap(Venue::getId, Venue::getName, (a, b) -> a));
 

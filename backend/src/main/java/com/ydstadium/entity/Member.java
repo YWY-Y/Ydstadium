@@ -5,7 +5,6 @@ import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
 
-import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
@@ -22,17 +21,13 @@ public class Member {
 
     private String password;
 
+    private String role;
+
     private Integer gender;
 
     private LocalDate birthday;
 
     private String avatar;
-
-    private Integer memberType;
-
-    private BigDecimal balance;
-
-    private Integer status;
 
     private LocalDateTime createTime;
 

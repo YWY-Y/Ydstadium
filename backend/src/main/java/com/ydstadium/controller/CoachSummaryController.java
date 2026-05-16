@@ -55,7 +55,10 @@ public class CoachSummaryController {
                 .map(Booking::getMemberId)
                 .collect(Collectors.toSet());
 
-            List<Member> members = memberService.listByIds(memberIds);
+            List<Member> members = new ArrayList<>();
+            if (!memberIds.isEmpty()) {
+                members = memberService.listByIds(memberIds);
+            }
             List<MemberSimpleVO> memberSimpleList = members.stream()
                 .map(m -> {
                     MemberSimpleVO vo = new MemberSimpleVO();
@@ -68,7 +71,7 @@ public class CoachSummaryController {
             courseMemberVO.setCourseId(course.getId());
             courseMemberVO.setCourseName(course.getName());
             courseMemberVO.setCourseType(course.getCourseType());
-            courseMemberVO.setTotalBookings(bookings.size());
+            courseMemberVO.setTotalBookings(memberSimpleList.size());
             courseMemberVO.setMembers(memberSimpleList);
             courseMemberList.add(courseMemberVO);
         }

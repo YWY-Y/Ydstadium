@@ -58,8 +58,12 @@
           </div>
         </div>
         <div class="top-right">
+          <router-link to="/" class="front-link-btn" title="返回前台首页">
+            <el-icon><HomeFilled /></el-icon>
+            <span>前台首页</span>
+          </router-link>
           <span class="user-name">{{ store.userInfo?.name || '用户' }}</span>
-          <span class="role-tag" :class="store.role">{{ store.isAdmin ? '管理员' : '普通用户' }}</span>
+          <span class="role-tag" :class="store.role">{{ store.isAdmin ? '管理员' : store.isCoach ? '教练' : '普通用户' }}</span>
           <el-button text class="logout-btn" @click="handleLogout"><el-icon><SwitchButton /></el-icon> 退出</el-button>
         </div>
       </header>
@@ -83,7 +87,7 @@ import { useAppStore } from '@/stores'
 import { ElMessageBox } from 'element-plus'
 import {
   Fold, Expand, DataBoard, User, Guide, Reading, Calendar,
-  Location, Trophy, Box, Wallet, Clock, Bell, Medal, SwitchButton
+  Location, Trophy, Box, Wallet, Clock, Bell, Medal, Star, SwitchButton, HomeFilled, Collection
 } from '@element-plus/icons-vue'
 
 const route = useRoute()
@@ -98,23 +102,26 @@ const currentPageTitle = computed(() => {
 })
 
 const allMenuItems = [
-  { path: '/dashboard', label: '仪表盘', icon: DataBoard },
-  { path: '/members', label: '会员管理', icon: User, admin: true },
-  { path: '/coaches', label: '教练管理', icon: Guide, admin: true },
-  { path: '/courses', label: '课程管理', icon: Reading },
-  { path: '/bookings', label: '预约管理', icon: Calendar },
-  { path: '/venues', label: '场馆管理', icon: Location, admin: true },
-  { path: '/competitions', label: '比赛管理', icon: Trophy },
-  { path: '/equipment', label: '器材管理', icon: Box, admin: true },
-  { path: '/payments', label: '缴费管理', icon: Wallet },
-  { path: '/attendance', label: '考勤管理', icon: Clock },
-  { path: '/notices', label: '公告管理', icon: Bell },
-  { path: '/scores', label: '成绩管理', icon: Medal },
-  { path: '/coach-summary', label: '教练课程汇总', icon: Guide, admin: true }
+  { path: '/admin/dashboard', label: '仪表盘', icon: DataBoard },
+  { path: '/admin/members', label: '会员管理', icon: User, adminOnly: true },
+  { path: '/admin/coaches', label: '教练管理', icon: Guide, adminOnly: true },
+  { path: '/admin/courses', label: '课程管理', icon: Reading },
+  { path: '/admin/bookings', label: '预约管理', icon: Calendar },
+  { path: '/admin/venues', label: '场馆管理', icon: Location, adminOnly: true },
+  { path: '/admin/competitions', label: '比赛管理', icon: Trophy, adminOnly: true },
+  { path: '/admin/equipment', label: '器材管理', icon: Box, adminOnly: true },
+  { path: '/admin/payments', label: '缴费管理', icon: Wallet, adminOnly: true },
+  { path: '/admin/attendance', label: '考勤管理', icon: Clock },
+  { path: '/admin/notices', label: '公告管理', icon: Bell, adminOnly: true },
+  { path: '/admin/scores', label: '成绩管理', icon: Medal },
+  { path: '/admin/coach-summary', label: '教练课程汇总', icon: Guide },
+  { path: '/admin/trial', label: '体验课管理', icon: Star },
+  { path: '/admin/products', label: '套餐产品', icon: Collection, adminOnly: true }
 ]
 
 const menuItems = computed(() => {
   if (store.isAdmin) return allMenuItems
+  if (store.isCoach) return allMenuItems.filter(m => !m.adminOnly)
   return allMenuItems.filter(m => !m.admin)
 })
 
@@ -122,7 +129,7 @@ const handleLogout = async () => {
   try {
     await ElMessageBox.confirm('确定退出登录吗？', '提示', { type: 'warning' })
     store.logout()
-    router.push('/login')
+    router.push('/')
   } catch (e) {}
 }
 </script>
@@ -315,6 +322,26 @@ const handleLogout = async () => {
   font-weight: 500;
 }
 
+.front-link-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 16px;
+  background: $accent-light;
+  color: $accent;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  transition: $transition;
+  margin-right: 8px;
+
+  &:hover {
+    background: #d0e8f8;
+    color: $accent-hover;
+  }
+}
+
 .role-tag {
   font-size: 11px;
   padding: 2px 8px;
@@ -324,6 +351,10 @@ const handleLogout = async () => {
   &.admin {
     background: $accent-light;
     color: $accent;
+  }
+  &.coach {
+    background: #e8f5e9;
+    color: #27ae60;
   }
   &.user {
     background: $bg-hover;
@@ -343,6 +374,8 @@ const handleLogout = async () => {
   overflow: hidden;
   background: $bg-primary;
   position: relative;
+  display: flex;
+  flex-direction: column;
 }
 
 .watermark {

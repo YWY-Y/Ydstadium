@@ -16,15 +16,7 @@ export default defineConfig({
         target: 'http://localhost:8081',
         changeOrigin: true
       },
-      '/notice': {
-        target: 'http://localhost:8081',
-        changeOrigin: true
-      },
-      '/score': {
-        target: 'http://localhost:8081',
-        changeOrigin: true
-      },
-      '/competition': {
+      '/uploads': {
         target: 'http://localhost:8081',
         changeOrigin: true
       }

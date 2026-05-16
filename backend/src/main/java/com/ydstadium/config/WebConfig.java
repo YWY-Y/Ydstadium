@@ -7,6 +7,7 @@ import org.springframework.http.converter.HttpMessageConverter;
 import org.springframework.http.converter.json.MappingJackson2HttpMessageConverter;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
+import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 import java.nio.charset.StandardCharsets;
@@ -34,10 +35,7 @@ public class WebConfig implements WebMvcConfigurer {
         registry.addInterceptor(jwtInterceptor)
                 .addPathPatterns("/api/**")
                 .excludePathPatterns(
-                        "/api/**",
-                        "/notice/**",
-                        "/score/**",
-                        "/competition/**",
+                        "/uploads/**",
                         "/doc.html",
                         "/webjars/**",
                         "/swagger-resources/**",
@@ -46,12 +44,20 @@ public class WebConfig implements WebMvcConfigurer {
     }
 
     @Override
-    public void configureMessageConverters(List<HttpMessageConverter<?>> converters) {
+    public void addResourceHandlers(ResourceHandlerRegistry registry) {
+        registry.addResourceHandler("/uploads/**")
+                .addResourceLocations("file:./uploads/");
+    }
+
+    @Override
+    public void extendMessageConverters(List<HttpMessageConverter<?>> converters) {
         for (HttpMessageConverter<?> converter : converters) {
             if (converter instanceof MappingJackson2HttpMessageConverter) {
                 MappingJackson2HttpMessageConverter jacksonConverter = (MappingJackson2HttpMessageConverter) converter;
                 List<MediaType> mediaTypes = new ArrayList<>();
                 mediaTypes.add(new MediaType("application", "json", StandardCharsets.UTF_8));
+                mediaTypes.add(new MediaType("text", "plain", StandardCharsets.UTF_8));
+                mediaTypes.add(new MediaType("multipart", "form-data"));
                 jacksonConverter.setSupportedMediaTypes(mediaTypes);
             }
         }

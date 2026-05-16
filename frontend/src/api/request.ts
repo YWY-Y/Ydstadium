@@ -32,8 +32,11 @@ request.interceptors.response.use(
       const store = useAppStore()
       store.logout()
       window.location.href = '/login'
+    } else if (error.response && error.response.data) {
+      const msg = error.response.data.message || error.response.data.msg || '网络错误'
+      ElMessage.error(msg)
     } else {
-      ElMessage.error(error.message || '网络错误')
+      ElMessage.error(error.message || '网络连接失败或服务未启动')
     }
     return Promise.reject(error)
   }

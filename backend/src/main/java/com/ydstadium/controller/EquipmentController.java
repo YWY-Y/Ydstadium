@@ -20,13 +20,13 @@ public class EquipmentController {
 
     @ApiOperation("分页查询")
     @GetMapping("/page")
-    public Result<Page<Equipment>> page(@RequestParam(defaultValue = "1") Integer current,
-                                        @RequestParam(defaultValue = "10") Integer size,
+    public Result<Page<Equipment>> page(@RequestParam(defaultValue = "1") Integer page,
+                                        @RequestParam(defaultValue = "10") Integer pageSize,
                                         @RequestParam(required = false) String name) {
         LambdaQueryWrapper<Equipment> wrapper = new LambdaQueryWrapper<>();
         wrapper.like(name != null, Equipment::getName, name);
-        wrapper.orderByDesc(Equipment::getCreateTime);
-        return Result.success(equipmentService.page(new Page<>(current, size), wrapper));
+        wrapper.orderByAsc(Equipment::getId);
+        return Result.success(equipmentService.page(new Page<>(page, pageSize), wrapper));
     }
 
     @ApiOperation("根据ID查询")

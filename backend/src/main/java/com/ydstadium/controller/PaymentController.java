@@ -30,15 +30,15 @@ public class PaymentController {
 
     @ApiOperation("分页查询")
     @GetMapping("/page")
-    public Result<Page<PaymentVO>> page(@RequestParam(defaultValue = "1") Integer current,
-                                        @RequestParam(defaultValue = "10") Integer size,
+    public Result<Page<PaymentVO>> page(@RequestParam(defaultValue = "1") Integer page,
+                                        @RequestParam(defaultValue = "10") Integer pageSize,
                                         @RequestParam(required = false) Long memberId,
                                         @RequestParam(required = false) Integer paymentType) {
         LambdaQueryWrapper<Payment> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(memberId != null, Payment::getMemberId, memberId);
         wrapper.eq(paymentType != null, Payment::getPaymentType, paymentType);
-        wrapper.orderByDesc(Payment::getCreateTime);
-        Page<Payment> payPage = paymentService.page(new Page<>(current, size), wrapper);
+        wrapper.orderByAsc(Payment::getId);
+        Page<Payment> payPage = paymentService.page(new Page<>(page, pageSize), wrapper);
 
         Map<Long, String> memberMap = memberService.list().stream().collect(Collectors.toMap(Member::getId, Member::getName, (a, b) -> a));
 

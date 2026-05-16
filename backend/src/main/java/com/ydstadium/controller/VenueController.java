@@ -20,13 +20,13 @@ public class VenueController {
 
     @ApiOperation("分页查询")
     @GetMapping("/page")
-    public Result<Page<Venue>> page(@RequestParam(defaultValue = "1") Integer current,
-                                    @RequestParam(defaultValue = "10") Integer size,
+    public Result<Page<Venue>> page(@RequestParam(defaultValue = "1") Integer page,
+                                    @RequestParam(defaultValue = "10") Integer pageSize,
                                     @RequestParam(required = false) String name) {
         LambdaQueryWrapper<Venue> wrapper = new LambdaQueryWrapper<>();
         wrapper.like(name != null, Venue::getName, name);
-        wrapper.orderByDesc(Venue::getCreateTime);
-        return Result.success(venueService.page(new Page<>(current, size), wrapper));
+        wrapper.orderByAsc(Venue::getId);
+        return Result.success(venueService.page(new Page<>(page, pageSize), wrapper));
     }
 
     @ApiOperation("根据ID查询")

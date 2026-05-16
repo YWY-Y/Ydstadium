@@ -33,18 +33,12 @@
           <el-input v-model="loginForm.password" type="password" placeholder="请输入密码" size="large" :prefix-icon="Lock" show-password />
         </el-form-item>
         <el-form-item>
-          <el-radio-group v-model="loginForm.role" size="large" class="role-select">
-            <el-radio-button label="admin">管理员</el-radio-button>
-            <el-radio-button label="user">普通用户</el-radio-button>
-          </el-radio-group>
-        </el-form-item>
-        <el-form-item>
           <el-button type="primary" size="large" class="login-btn" @click="handleLogin" :loading="loading">登 录</el-button>
         </el-form-item>
       </el-form>
 
       <div class="login-footer">
-        <span>管理员: 13800138000 / admin123 | 普通用户: 13800138001 / 123456</span>
+        <router-link to="/register">还没有账号？立即注册</router-link>
       </div>
     </div>
   </div>
@@ -65,7 +59,7 @@ const loading = ref(false)
 const loginForm = reactive({
   phone: '',
   password: '',
-  role: 'admin'
+  role: 'user'
 })
 
 const handleLogin = async () => {
@@ -77,8 +71,13 @@ const handleLogin = async () => {
     store.setToken(data.token)
     store.setUserInfo(data.userInfo)
     store.setRole(data.role)
+    if (data.coachId) store.setCoachId(String(data.coachId))
     ElMessage.success('登录成功')
-    router.push('/dashboard')
+    if (data.role === 'admin' || data.role === 'coach') {
+      router.push('/admin/dashboard')
+    } else {
+      router.push('/member/courses')
+    }
   } catch (e: any) {
     console.error(e)
   } finally {

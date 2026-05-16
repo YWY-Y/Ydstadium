@@ -31,15 +31,17 @@ public class ScoreRecordController {
     @Autowired
     private CompetitionService competitionService;
 
-    @ApiOperation("分页查询")
+    @ApiOperation("分页查询(排行榜)")
     @GetMapping("/page")
-    public Result<Page<ScoreRecordVO>> page(@RequestParam(defaultValue = "1") Integer current,
-                                            @RequestParam(defaultValue = "10") Integer size,
-                                            @RequestParam(required = false) Long memberId) {
+    public Result<Page<ScoreRecordVO>> page(@RequestParam(defaultValue = "1") Integer page,
+                                            @RequestParam(defaultValue = "10") Integer pageSize,
+                                            @RequestParam(required = false) Long memberId,
+                                            @RequestParam(required = false) String scoreType) {
         LambdaQueryWrapper<ScoreRecord> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(memberId != null, ScoreRecord::getMemberId, memberId);
-        wrapper.orderByDesc(ScoreRecord::getRecordTime);
-        Page<ScoreRecord> scorePage = scoreRecordService.page(new Page<>(current, size), wrapper);
+        wrapper.eq(scoreType != null && !scoreType.isEmpty(), ScoreRecord::getScoreType, scoreType);
+        wrapper.orderByDesc(ScoreRecord::getScoreValue).orderByAsc(ScoreRecord::getId);
+        Page<ScoreRecord> scorePage = scoreRecordService.page(new Page<>(page, pageSize), wrapper);
 
         Map<Long, String> memberMap = memberService.list().stream().collect(Collectors.toMap(Member::getId, Member::getName, (a, b) -> a));
         Map<Long, String> compMap = competitionService.list().stream().collect(Collectors.toMap(Competition::getId, Competition::getName, (a, b) -> a));
@@ -55,10 +57,20 @@ public class ScoreRecordController {
             vo.setRecordTime(s.getRecordTime());
             vo.setMemberName(memberMap.getOrDefault(s.getMemberId(), ""));
             vo.setCompetitionName(s.getCompetitionId() != null ? compMap.getOrDefault(s.getCompetitionId(), "") : "日常训练");
+            vo.setScore(s.getScoreValue());
             return vo;
         }).collect(Collectors.toList());
         voPage.setRecords(voList);
         return Result.success(voPage);
+    }
+
+    @ApiOperation("获取所有成绩类型")
+    @GetMapping("/types")
+    public Result<List<String>> getTypes() {
+        return Result.success(scoreRecordService.list().stream()
+                .map(ScoreRecord::getScoreType)
+                .distinct()
+                .collect(Collectors.toList()));
     }
 
     @ApiOperation("根据ID查询")
